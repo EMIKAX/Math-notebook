@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0D10">
+  <title>Repaso de matemáticas</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="brand"><span class="brand-mark">M</span><span>Cuaderno matemático</span></div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="inicio"><span class="nav-icon">⌂</span><span>Inicio</span></button>
+        <button class="nav-item" data-view="temario"><span class="nav-icon">≡</span><span>Temario</span></button>
+        <button class="nav-item" data-view="apuntes"><span class="nav-icon">□</span><span>Apuntes</span></button>
+        <button class="nav-item" data-view="practica"><span class="nav-icon">⌁</span><span>Práctica</span></button>
+        <button class="nav-item" data-view="progreso"><span class="nav-icon">◫</span><span>Mi progreso</span></button>
+        <button class="nav-item" data-view="glosario"><span class="nav-icon">Aa</span><span>Glosario</span></button>
+        <button class="nav-item" data-view="calculadoras"><span class="nav-icon">#</span><span>Calculadoras</span></button>
+        <button class="nav-item" data-view="evaluacion"><span class="nav-icon">✓</span><span>Evaluación final</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="text-button" id="resetProgress">Restablecer progreso</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <div class="breadcrumb" id="breadcrumb">Inicio</div>
+        <div class="topbar-actions">
+          <span class="save-state" id="saveState">Local</span>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle" hidden>
+    <div class="modal">
+      <h2 id="resetTitle">Restablecer el progreso</h2>
+      <p>Esta acción eliminará estados, notas, respuestas y el historial de evaluación de este navegador.</p>
+      <div class="modal-actions">
+        <button class="button secondary" id="cancelReset">Cancelar</button>
+        <button class="button danger" id="confirmReset">Restablecer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
